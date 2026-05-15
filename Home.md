@@ -95,7 +95,7 @@ You can find more examples in [logtypes.lua](https://github.com/nh6574/PlayLog/b
 
 ## Formatting
 
-PlayLog text formatting works almost the same as Balatro's text formatting but since the technology for the ui is custom not all the functionality has been ported.
+PlayLog text formatting works almost the same as Balatro's text formatting but since the technology for the UI is custom not all the functionality has been ported.
 
 In particular, the following is accepted:
 
