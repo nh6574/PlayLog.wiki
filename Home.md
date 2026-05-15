@@ -24,7 +24,7 @@ PlayLog.log{ type = "destroys", card = card, destroyed = destroyed_cards }
 
 This will show "[card name] destroyed [list of cards destroyed]" in the log. PlayLog automatically takes care of adding the proper localized name, colours and tooltips for the cards as well as formatting the list properly.
 
-See [the Log Types documentation]() for more information on the different default types.
+See [the Log Types documentation](https://github.com/nh6574/PlayLog/wiki/Log-Types) for more information on the different default types.
 
 Of course, if you call `PlayLog.log` in your own mod it will likely not go well if the player doesn't have the mod installed. This is also not the type of mod users would be happy to see as a dependency. To solve this problem, you can choose whichever of these two solutions you fancy the most.
 
@@ -48,7 +48,7 @@ Creating a new log type is similar to creating a new SMODS object.
 PlayLog.LogType {
     key = "key", -- This will prepend the mod's prefix like regular SMODS objects
     group = "group_key", -- Group this type belongs to for the config menu. Default ones are `"generic"|"player_actions"|"effects"|"gamestate"|"scoring"`
-    get_message = function(self, args) -- Returns the message for the log. 
+    get_message = function(self, args) -- Returns the message for the log.
         return "message" -- It must return a string. If for any reason you don't have a log please return "ERROR" instead
     end
 }
@@ -68,7 +68,8 @@ Given a table of strings (or values that can be cast to string) it returns a str
 
 ### `PlayLog.format_object`/`PlayLog.format_objects`
 
-Given an object (for `format_object`) or an array of objects (for `format_objects`), it returns the formatted object names (in an array for `format_objects`). This will obtain the proper localized name and add the appropriate tooltip for each object. This function accepts a variety of objects of different types, although some custom ones might not be handle appropriately. In particular, it accepts: 
+Given an object (for `format_object`) or an array of objects (for `format_objects`), it returns the formatted object names (in an array for `format_objects`). This will obtain the proper localized name and add the appropriate tooltip for each object. This function accepts a variety of objects of different types, although some custom ones might not be handle appropriately. In particular, it accepts:
+
 - A `string` (in which case it just returns the same value, unless it's a key to a prototype)
 - Game object instances of types such as `Card`, `Blind` or `Tag`
 - Prototypes of types such as `SMODS.Center`, `SMODS.Blind`, `SMODS.Tag`, `SMODS.Seal`, `SMODS.Stake`
@@ -97,6 +98,7 @@ You can find more examples in [logtypes.lua](https://github.com/nh6574/PlayLog/b
 PlayLog text formatting works almost the same as Balatro's text formatting but since the technology for the ui is custom not all the functionality has been ported.
 
 In particular, the following is accepted:
+
 - [Defined text colour modifier `{C:colour-key}`](https://github.com/Steamodded/smods/wiki/Text-Styling#defined-text-colour-modifier-c)
 - [Defined background colour modifier `{X:colour-key}`](https://github.com/Steamodded/smods/wiki/Text-Styling#defined-background-colour-modifier-x)
 - [Variable/custom text colour modifier `{V:colour-index}`](https://github.com/Steamodded/smods/wiki/Text-Styling#variablecustom-text-colour-modifier-v)
@@ -111,8 +113,6 @@ In particular, the following is accepted:
 Variables and colour indexes for `V` and `B` are obtained from `vars` and `vars.colours` respectively, similar to `loc_vars` in SMODS objects. If you pass `vars` to `PlayLog.log` it will fill in any variables not replaced by `get_message`.
 
 The `{T:}` modifier works differently than in vanilla, it takes a key for an object (not necessarily in the localization table) and tries its best to make a tooltip for it. Check `PlayLog.format_object` above for more information about the types it accepts.
-
-
 
 Additionally, PlayLog supports `{F:function_name}` to create custom tooltips. This function will be fetched from `PlayLog.FUNCS.function_name` (it is recommended to prepend your mod's prefix to avoid collisions). This functions takes two arguments `payload`, that stores values from that log that you want to show later (see below), and `hovered`, that has information about tooltip hovered. Here are some examples of these functions with all the different returns values possible:
 
