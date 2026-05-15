@@ -110,7 +110,7 @@ In particular, the following is accepted:
 - #number# variables (#1#, #2#, etc.)
 - `\n` line breaks
 
-Variables and colour indexes for `V` and `B` are obtained from `vars` and `vars.colours` respectively, similar to `loc_vars` in SMODS objects. If you pass `vars` to `PlayLog.log` it will fill in any variables not replaced by `get_message`.
+Variables and colour indexes for `V` and `B` are obtained from `vars` and `vars.colours` respectively, similar to `loc_vars` in SMODS objects. If you pass `vars` to `PlayLog.log` it will fill in any variables not replaced by `get_message`. Unlike regular Balatro formatting however, `vars` can have formatting as well and it will be respected (inner formatting will override outer formatting, i.e. `vars` formatting will win over the localization's formatting)
 
 The `{T:}` modifier works differently than in vanilla, it takes a key for an object (not necessarily in the localization table) and tries its best to make a tooltip for it. Check `PlayLog.format_object` above for more information about the types it accepts.
 
